@@ -52,8 +52,13 @@ container.addEventListener("load", () => {
     widgetWindow.scrollTo(lastScrollX, lastScrollY);
 });
 
+const euroFR = new Intl.NumberFormat('fr-FR', {
+  style: 'currency',
+  currency: 'EUR'
+});
 
 engine.registerFilter('markdown', v => DOMPurify.sanitize(marked.parse(v ?? "")));
+engine.registerFilter('euro', v => euroFR.format(v));
 
 
 grist.ready({
