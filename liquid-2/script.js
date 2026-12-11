@@ -59,6 +59,13 @@ const euroFR = new Intl.NumberFormat('fr-FR', {
 
 engine.registerFilter('markdown', v => DOMPurify.sanitize(marked.parse(v ?? "")));
 engine.registerFilter('euro', v => euroFR.format(v));
+engine.registerFilter('sumBy', (items, groupField, sumField) => {
+  return items.reduce((acc, item) => {
+    const key = item[groupField];
+    acc[key] = (acc[key] || 0) + (Number(item[sumField]) || 0);
+    return acc;
+  }, {});
+});
 
 
 grist.ready({
